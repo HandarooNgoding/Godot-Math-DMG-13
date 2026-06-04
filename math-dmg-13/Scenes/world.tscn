@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://cur2c8ighs16e"]
+
+[ext_resource type="Script" uid="uid://b5828xfngmexb" path="res://Scripts/world.gd" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://btc561y46lp5d" path="res://Images/BlockStand.png" id="2_aqk2v"]
+[ext_resource type="Script" uid="uid://dfg238ppy8moq" path="res://Scripts/spawner.gd" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://26m1gts3q7at" path="res://Scenes/Square_Shape.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://cq55w2ovikuw4" path="res://Scenes/Triangle_Shape.tscn" id="5_fo5ed"]
+[ext_resource type="PackedScene" uid="uid://c8bte4gedpas3" path="res://Scenes/RectTall_Shape.tscn" id="5_o06y3"]
+[ext_resource type="PackedScene" uid="uid://c4ckl5k5vdag7" path="res://Scenes/RectLong_Shape.tscn" id="6_5ukr8"]
+[ext_resource type="Texture2D" uid="uid://dnssdrwvotgk2" path="res://Images/AssetBlock_Square.png" id="8_ikia7"]
+[ext_resource type="Texture2D" uid="uid://g5wfcs6rbb2v" path="res://Images/AssetBlock_Triangle.png" id="9_7yui6"]
+[ext_resource type="Texture2D" uid="uid://bpgwrq3ynixkn" path="res://Images/AssetBlock_RectTall.png" id="10_c5t2i"]
+[ext_resource type="Texture2D" uid="uid://bbhxw02ku71bb" path="res://Images/AssetBlock_rectLong.png" id="11_e0ngr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
+size = Vector2(415, 151.36499)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aqk2v"]
+
+[node name="World" type="Node2D" unique_id=1174814183]
+script = ExtResource("1_fj7yv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=966325651]
+position = Vector2(576, 324)
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=1011223734]
+z_index = -1
+custom_minimum_size = Vector2(1200, 800)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.14842361, 0.15433186, 0.23314926, 1)
+
+[node name="BasePlatform" type="StaticBody2D" parent="." unique_id=911627086]
+position = Vector2(576, 600)
+
+[node name="Sprite2D" type="Sprite2D" parent="BasePlatform" unique_id=625073422]
+position = Vector2(0, 74)
+scale = Vector2(3.25, 2.743)
+texture = ExtResource("2_aqk2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BasePlatform" unique_id=513756198]
+position = Vector2(-0.5, -25.317505)
+shape = SubResource("RectangleShape2D_036b0")
+
+[node name="Spawner" type="Marker2D" parent="." unique_id=1602309022]
+position = Vector2(576, 50)
+script = ExtResource("2_tlwt5")
+block_scenes = Array[PackedScene]([ExtResource("6_5ukr8"), ExtResource("5_o06y3"), ExtResource("4_aqk2v"), ExtResource("5_fo5ed")])
+block_textures = Array[Texture2D]([ExtResource("11_e0ngr"), ExtResource("10_c5t2i"), ExtResource("8_ikia7"), ExtResource("9_7yui6")])
+
+[node name="Sprite2D" type="Sprite2D" parent="Spawner" unique_id=1859358527]
+
+[node name="DeadZone" type="Area2D" parent="." unique_id=727306303]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=220272010]
+shape = SubResource("WorldBoundaryShape2D_aqk2v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2145362970]
+
+[node name="HeightLabel" type="Label" parent="CanvasLayer" unique_id=866883763]
+offset_left = 260.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 31.0
+
+[node name="TargetLine" type="Line2D" parent="CanvasLayer" unique_id=1994056341]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1605285398]
+offset_left = 260.0
+offset_top = 40.0
+offset_right = 356.00043
+offset_bottom = 163.00047
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1327861082]
+layout_mode = 2
+text = "Next Block:"
+
+[node name="NextBlockWindow" type="PanelContainer" parent="CanvasLayer/VBoxContainer" unique_id=1269279287]
+layout_mode = 2
+
+[node name="PreviewIcon" type="TextureRect" parent="CanvasLayer/VBoxContainer/NextBlockWindow" unique_id=492798796]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="StartScreen" type="Control" parent="CanvasLayer" unique_id=1475967500]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/StartScreen" unique_id=1692509483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15487596, 0.154876, 0.15487596, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/StartScreen" unique_id=23955891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = -29.0
+offset_right = 79.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/StartScreen/VBoxContainer" unique_id=1923964530]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GEOMETRY STACKER"
+
+[node name="StartButton" type="Button" parent="CanvasLayer/StartScreen/VBoxContainer" unique_id=1219379510]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "PLAY
+"
+
+[node name="GameOverScreen" type="Control" parent="CanvasLayer" unique_id=1607946167]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOverScreen" unique_id=924700228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameOverScreen" unique_id=2135604223]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1809259117]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverScreen/VBoxContainer" unique_id=1732211444]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "REPLAY "
+
+[connection signal="body_entered" from="DeadZone" to="." method="_on_dead_zone_body_entered"]

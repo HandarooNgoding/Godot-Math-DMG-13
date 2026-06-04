@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c4ckl5k5vdag7"]
+
+[ext_resource type="Script" uid="uid://dw1gk5imqkwrc" path="res://Scripts/Block.gd" id="1_8x1xa"]
+[ext_resource type="Texture2D" uid="uid://bbhxw02ku71bb" path="res://Images/AssetBlock_rectLong.png" id="2_8x1xa"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8x1xa"]
+friction = 6.0
+
+[node name="Block" type="RigidBody2D" unique_id=40934852]
+mass = 30.0
+physics_material_override = SubResource("PhysicsMaterial_8x1xa")
+gravity_scale = 0.4
+freeze = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_8x1xa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1593889462]
+texture = ExtResource("2_8x1xa")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=62847354]
+polygon = PackedVector2Array(-32, -14, 32, -14, 32, 14, -32, 14)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=725042440]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2032915066]
+polygon = PackedVector2Array(-33, -15, 33, -15, 33, 15, -33, 15)
